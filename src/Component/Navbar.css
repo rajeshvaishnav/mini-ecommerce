@@ -49,3 +49,20 @@
   margin-left: 5px;
   color: #ffcc00; /* पीला रंग ताकि नंबर चमके */
 }
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem 0;
+  }
+
+  .nav-links {
+    padding: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+}

@@ -29,3 +29,18 @@
 .total {
   text-align: right;
 }
+
+@media (max-width: 650px) {
+  .shopping-cart-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .shopping-cart-row h2 {
+    min-width: auto;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+}
