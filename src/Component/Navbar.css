@@ -1,0 +1,51 @@
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Logo बाएं, Cart दाएं */
+  align-items: center;
+  background-color: #333;
+  padding: 5px 30px;
+  color: white;
+  border-radius: 30px;
+}
+
+.logo a {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.nav-links a.active {
+  color: white;
+  font-weight: 900;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.cart-icon a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  background-color: #555;
+  padding: 7px 15px;
+  border-radius: 5px;
+}
+
+.cart-count {
+  margin-left: 5px;
+  color: #ffcc00; /* पीला रंग ताकि नंबर चमके */
+}

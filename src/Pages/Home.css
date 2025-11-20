@@ -1,0 +1,63 @@
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background-color: white;
+  box-shadow: 0 0 5px #0000004f;
+}
+
+.product-card h2 {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.short-des {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* यहाँ लिखें कि कितनी लाइनें दिखानी हैं (3 या 4) */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card .product-image {
+  background-color: #f9f9f9;
+  padding: 20px;
+  text-align: center;
+}
+
+.product-detail {
+  padding: 20px 20px 0;
+}
+
+.product-card img {
+  max-width: 180px;
+  height: 180px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  border-top: solid 1px #21354738;
+  color: #213547;
+  padding: 8px;
+  font-weight: bold;
+}
+
+.add-to-cart {
+  background: #153447;
+  padding: 6px 12px;
+  margin: 0 auto 20px;
+  display: block;
+  color: white;
+  border-radius: 20px;
+  font-size: 14px;
+}

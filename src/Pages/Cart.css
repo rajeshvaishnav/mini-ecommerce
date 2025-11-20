@@ -1,0 +1,31 @@
+.shopping-cart-row {
+  display: flex;
+  border-bottom: dashed 1px #363636;
+  align-items: center;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+}
+
+.shopping-cart-row img {
+  max-width: 50px;
+  border: solid 1px #c9c9c9;
+  padding: 5px;
+}
+
+.shopping-cart-row h2 {
+  font-size: 16px;
+  min-width: 300px;
+  max-width: 300px;
+}
+
+.heading {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.total {
+  text-align: right;
+}
