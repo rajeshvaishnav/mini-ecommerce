@@ -1,11 +1,22 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { useCart } from "../Context/CartContext";
+
+// 1. Redux Hooks इम्पोर्ट करें
+import { useSelector, useDispatch } from "react-redux";
+
+// 2. अपने Actions इम्पोर्ट करें
+import { removeFromCart, decreaseQty, addToCart } from "../redux/cartSlice";
+
 import "./Cart.css";
 
 const Cart = () => {
-  const { cart, removeFromCart, addToCart, decreaseQTY } = useCart();
+  // 3. Store से 'cart' डेटा निकालें
+  const cart = useSelector((state) => state.cart);
 
+  // 4. Dispatcher तैयार करें
+  const dispatch = useDispatch();
+
+  // Total Price कैलकुलेट करें
   const totalPrice = cart.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0
@@ -13,41 +24,64 @@ const Cart = () => {
 
   if (cart.length === 0) {
     return (
-      <div>
-        <h3>Your Shopping Cart is Empty</h3>
+      <div className="empty-cart">
+        <h3>Your Shopping Cart is Empty 🛒</h3>
         <Link to="/">Go to Shop</Link>
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="cart-container">
       <h2>Shopping Cart</h2>
 
-      {cart.map((item, index) => (
-        <div className="shopping-cart-row" key={index}>
+      {cart.map((item) => (
+        <div className="shopping-cart-row" key={item.id}>
           <div className="heading">
-            <img src={item.image} alt="" />
-            <h2>{item.title}</h2>
+            {/* Thumbnail या Image जो भी हो उसे हैंडल करें */}
+            <img
+              src={item.thumbnail || item.image}
+              alt={item.title}
+              style={{ width: "80px" }}
+            />
+            <div>
+              <h3>{item.title}</h3>
+              <p style={{ fontSize: "12px", color: "gray" }}>
+                Unit Price: ${item.price}
+              </p>
+            </div>
           </div>
-          <div className="qty-controls">
-            {/* घटाने वाला बटन */}
-            <button onClick={() => decreaseQTY(item.id)}>-</button>
 
-            {/* मात्रा दिखाएं */}
+          {/* ✅ Quantity Controls (Redux Style) */}
+          <div className="qty-controls">
+            {/* Dispatch का इस्तेमाल करें */}
+            <button onClick={() => dispatch(decreaseQty(item.id))}>-</button>
+
             <span style={{ margin: "0 10px" }}>{item.quantity}</span>
 
-            {/* बढ़ाने वाला बटन (addToCart को ही दोबारा यूज़ करें) */}
-            <button onClick={() => addToCart(item)}>+</button>
+            {/* बढ़ाने के लिए addToCart ही यूज़ करें */}
+            <button onClick={() => dispatch(addToCart(item))}>+</button>
           </div>
-          <span>{(item.price * item.quantity).toFixed(2)}</span>
 
-          <button onClick={() => removeFromCart(item.id)}>X</button>
+          <span style={{ fontWeight: "bold" }}>
+            ${(item.price * item.quantity).toFixed(2)}
+          </span>
+
+          {/* Remove Button */}
+          <button
+            className="remove-btn"
+            onClick={() => dispatch(removeFromCart(item.id))}
+          >
+            X
+          </button>
         </div>
       ))}
+
       <div className="total">
-        Total: <strong> {totalPrice.toFixed(2)}</strong>
+        Total: <strong>${totalPrice.toFixed(2)}</strong>
       </div>
+
+      <button className="checkout-btn">Checkout</button>
     </div>
   );
 };

@@ -1,25 +1,30 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import { useCart } from "../Context/CartContext"; // Context इम्पोर्ट करें
-import "./Navbar.css"; // स्टाइल के लिए
+
+// 1. Redux का हुक इम्पोर्ट करें
+import { useSelector } from "react-redux";
+
+import "./Navbar.css";
 
 const Navbar = () => {
-  // Context से cart निकालें ताकि length दिखा सकें
-  const { cart } = useCart();
+  // 2. Store से 'cart' का डेटा निकालें
+  // (state.cart इसलिए क्योंकि store.js में हमने 'cart' नाम दिया था)
+  const cart = useSelector((state) => state.cart);
 
-  const totalItem = cart.reduce((total, item) => total + item.quantity, 0)
+  // 3. Total Items कैलकुलेट करें (Quantity जोड़कर)
+  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <nav className="navbar">
-      {/* 1. Logo */}
       <div className="logo">
-        <Link to="/">E-Shop</Link>
+        <Link to="/">ReduxShop</Link>
       </div>
 
-      {/* 2. Menu Links (FakeStoreAPI Categories) */}
       <ul className="nav-links">
         <li>
-          <NavLink to="/">Home</NavLink>
+          <NavLink to="/" end>
+            All
+          </NavLink>
         </li>
         <li>
           <NavLink to="/category/electronics">Electronics</NavLink>
@@ -35,15 +40,11 @@ const Navbar = () => {
         </li>
       </ul>
 
-      {/* 3. Cart with Count */}
       <div className="cart-icon">
         <Link to="/cart">
           <span>Cart</span>
-          {/* अगर कार्ट में कुछ है, तभी नंबर दिखाएं */}
-          <span className="cart-count">
-            {totalItem}
-            
-            </span>
+          {/* 4. यहाँ Redux वाला नंबर दिखाएं */}
+          <span className="cart-count">({totalItems})</span>
         </Link>
       </div>
     </nav>
